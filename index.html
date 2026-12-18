@@ -10,341 +10,135 @@
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --garnet:#8B1E2D;
-    --garnet-deep:#5E101B;
-    --brass:#B8893B;
-    --brass-light:#E0BC6A;
+    /* Sage Green (Primary Ground & Botanical Calm) */
+    --sage:#5F7A61;
+    --sage-deep:#2A3B2C;
+    --sage-soft:#D8E2D8;
+    --sage-mist:#EFF4EF;
+    
+    /* Ruby Red (Rich Heritage Accents) */
+    --ruby:#9B1B30;
+    --ruby-deep:#660F1E;
+    
+    /* Warm Gold & Brass (Harlem Renaissance Jazz Age Glamour) */
+    --gold:#C59B27;
+    --gold-light:#E8C766;
+    
+    /* Neutrals */
     --white:#FFFFFF;
-    --cream:#FFF8F0;
-    --black:#1A1414;
-    --gingham:rgba(139,30,45,.13);
+    --cream:#FAF7F0;
+    --ink:#182019;
+    --gingham:rgba(95,122,97,.15);
+    
+    /* Art Deco Stepped Notch */
     --notch:polygon(12px 0,calc(100% - 12px) 0,calc(100% - 12px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 12px),0 calc(100% - 12px),0 12px,12px 12px);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Josefin Sans',system-ui,sans-serif;font-size:1.2rem;line-height:1.65;color:var(--black);background:var(--cream)}
+  body{margin:0;font-family:'Josefin Sans',system-ui,sans-serif;font-size:1.2rem;line-height:1.65;color:var(--ink);background:var(--sage-mist)}
   h1,h2,h3{font-family:'Limelight',serif;font-weight:400;line-height:1.1;margin:0 0 .5em;letter-spacing:.05em;text-transform:uppercase}
   h1{font-size:clamp(2.6rem,9vw,5.5rem)}
   h2{font-size:clamp(2rem,5.5vw,3.2rem)}
   h3{font-size:1.3rem}
   p{margin:0 0 1em;max-width:60ch}
-  a{color:var(--garnet)}
-  :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+  a{color:var(--ruby)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .wrap{max-width:1000px;margin:0 auto;padding:0 1.5rem}
   .bold{font-weight:700;font-style:italic}
 
-  /* Grandma's tablecloth */
-  .gingham{background-color:var(--white);background-image:linear-gradient(90deg,var(--gingham) 50%,transparent 50%),linear-gradient(var(--gingham) 50%,transparent 50%);background-size:44px 44px}
+  /* Sage Tablecloth Gingham */
+  .gingham{background-color:var(--cream);background-image:linear-gradient(90deg,var(--gingham) 50%,transparent 50%),linear-gradient(var(--gingham) 50%,transparent 50%);background-size:44px 44px}
 
-  /* Notched Deco panel with brass keyline */
+  /* Notched Deco panel with gold keyline */
   .notch{position:relative;clip-path:var(--notch)}
-  .notch::before{content:"";position:absolute;inset:18px;border:2px solid var(--brass-light);pointer-events:none;clip-path:var(--notch)}
-  .notch.light::before{border-color:var(--brass)}
+  .notch::before{content:"";position:absolute;inset:18px;border:2px solid var(--gold-light);pointer-events:none;clip-path:var(--notch)}
+  .notch.light::before{border-color:var(--gold)}
 
-  /* Marquee bulbs */
-  .marquee{position:relative;height:26px;background:radial-gradient(circle,var(--brass-light) 0 5px,transparent 6px) 0 50%/32px 26px repeat-x,var(--garnet-deep)}
+  /* Harlem Theater Marquee Bulbs */
+  .marquee{position:relative;height:26px;background:radial-gradient(circle,var(--gold-light) 0 5px,transparent 6px) 0 50%/32px 26px repeat-x,var(--ruby-deep)}
   .marquee::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--cream) 0 5px,transparent 6px) 16px 50%/32px 26px repeat-x;animation:twinkle 1.4s steps(1) infinite}
   @keyframes twinkle{50%{opacity:0}}
 
-  /* Deco bands */
-  .fan{height:26px;background:radial-gradient(circle at 50% 100%,transparent 0 8px,var(--garnet) 8px 10px,transparent 10px 16px,var(--brass) 16px 18px,transparent 18px 24px,var(--garnet) 24px 26px,transparent 26px) 0 0/52px 26px;background-color:var(--cream)}
-  .fan.on-garnet{background:radial-gradient(circle at 50% 100%,transparent 0 8px,var(--cream) 8px 10px,transparent 10px 16px,var(--brass-light) 16px 18px,transparent 18px 24px,var(--cream) 24px 26px,transparent 26px) 0 0/52px 26px var(--garnet);transform:scaleY(-1)}
-  .zig{height:16px;background:linear-gradient(135deg,var(--brass) 25%,transparent 25%) -16px 0/32px 32px,linear-gradient(225deg,var(--brass) 25%,transparent 25%) -16px 0/32px 32px,var(--black)}
+  /* Art Deco Fan & Chevron Dividers */
+  .fan{height:26px;background:radial-gradient(circle at 50% 100%,transparent 0 8px,var(--sage) 8px 10px,transparent 10px 16px,var(--gold) 16px 18px,transparent 18px 24px,var(--ruby) 24px 26px,transparent 26px) 0 0/52px 26px;background-color:var(--cream)}
+  .fan.on-sage{background:radial-gradient(circle at 50% 100%,transparent 0 8px,var(--cream) 8px 10px,transparent 10px 16px,var(--gold-light) 16px 18px,transparent 18px 24px,var(--cream) 24px 26px,transparent 26px) 0 0/52px 26px var(--sage);transform:scaleY(-1)}
+  .zig{height:16px;background:linear-gradient(135deg,var(--gold) 25%,transparent 25%) -16px 0/32px 32px,linear-gradient(225deg,var(--gold) 25%,transparent 25%) -16px 0/32px 32px,var(--sage-deep)}
 
-  .topbar{background:var(--black);color:var(--brass-light);text-align:center;padding:.6rem 1rem;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  .topbar{background:var(--sage-deep);color:var(--gold-light);text-align:center;padding:.6rem 1rem;font-weight:700;letter-spacing:.14em;font-size:.95rem}
 
-  /* Hero */
+  /* Hero with Harlem Sunburst & Brownstone/Art Deco Skyline */
   .hero{position:relative;padding:4.5rem 0 11rem;text-align:center;color:var(--white);overflow:hidden;
-    background:repeating-radial-gradient(circle at 50% 100%,var(--black) 0 46px,var(--garnet) 46px 54px,var(--black) 54px 92px,var(--brass) 92px 95px,var(--black) 95px 130px,var(--garnet-deep) 130px 138px)}
-  .hero .panel{position:relative;max-width:780px;margin:0 auto;background:var(--black);color:var(--cream);padding:3.5rem 2.5rem}
+    background:repeating-radial-gradient(circle at 50% 100%,var(--sage-deep) 0 46px,var(--sage) 46px 54px,var(--sage-deep) 54px 92px,var(--gold) 92px 95px,var(--sage-deep) 95px 130px,var(--ruby) 130px 138px)}
+  .hero .panel{position:relative;max-width:780px;margin:0 auto;background:var(--sage-deep);color:var(--cream);padding:3.5rem 2.5rem;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .hero-emblem{color:var(--gold-light);letter-spacing:.35em;font-size:.9rem;margin:0 auto .5rem;font-weight:700}
   .hero h1{color:var(--white);margin-bottom:.25em}
-  .tagline{font-size:1.5rem;font-weight:700;font-style:italic;color:var(--brass-light);margin:0 auto 1.2rem}
+  .tagline{font-size:1.5rem;font-weight:700;font-style:italic;color:var(--gold-light);margin:0 auto 1.2rem}
   .hero p.lead{margin:0 auto 2rem}
-  .skyline{position:absolute;left:0;right:0;bottom:0;height:110px;background:var(--black);
+  .skyline{position:absolute;left:0;right:0;bottom:0;height:110px;background:var(--sage-deep);
     clip-path:polygon(0 100%,0 60%,5% 60%,5% 40%,9% 40%,9% 20%,12% 20%,12% 0,14% 0,14% 20%,17% 20%,17% 45%,24% 45%,24% 70%,30% 70%,30% 30%,34% 30%,34% 10%,36% 10%,36% 0,38% 0,38% 10%,40% 10%,40% 30%,44% 30%,44% 65%,52% 65%,52% 50%,58% 50%,58% 25%,61% 25%,61% 5%,64% 5%,64% 25%,67% 25%,67% 55%,74% 55%,74% 75%,80% 75%,80% 35%,84% 35%,84% 15%,87% 15%,87% 35%,91% 35%,91% 55%,96% 55%,96% 70%,100% 70%,100% 100%)}
 
-  .btn{display:inline-block;background:var(--garnet);color:var(--white);font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.08em;font-size:1.2rem;padding:.9rem 2.2rem;border:3px solid var(--brass-light);cursor:pointer;text-decoration:none;box-shadow:6px 6px 0 var(--brass);transition:transform .12s,box-shadow .12s}
-  .btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--brass)}
-  .btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--brass)}
-  .btn.on-light{border-color:var(--black);box-shadow:6px 6px 0 var(--brass)}
+  /* Ruby Red & Gold Buttons */
+  .btn{display:inline-block;background:var(--ruby);color:var(--white);font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.08em;font-size:1.2rem;padding:.9rem 2.2rem;border:3px solid var(--gold-light);cursor:pointer;text-decoration:none;box-shadow:6px 6px 0 var(--gold);transition:transform .12s,box-shadow .12s}
+  .btn:hover{background:var(--ruby-deep);transform:translate(3px,3px);box-shadow:3px 3px 0 var(--gold)}
+  .btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--gold)}
+  .btn.on-light{border-color:var(--sage-deep);box-shadow:6px 6px 0 var(--gold)}
 
   section{padding:5rem 0}
 
-  /* About (gingham) */
+  /* About (Sage Gingham) */
   .about .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
-  .about .copy{background:var(--cream);padding:2rem;border:3px solid var(--black);box-shadow:8px 8px 0 var(--brass)}
-  .about h2{color:var(--garnet)}
-  .poster{background:var(--garnet);color:var(--white);padding:3rem 2.4rem}
-  .poster h3{color:var(--white);border-bottom:2px solid var(--brass-light);padding-bottom:.6rem}
+  .about .copy{background:var(--cream);padding:2.2rem;border:3px solid var(--sage-deep);box-shadow:8px 8px 0 var(--sage)}
+  .about h2{color:var(--ruby)}
+  .poster{background:var(--sage);color:var(--white);padding:3rem 2.4rem}
+  .poster h3{color:var(--gold-light);border-bottom:2px solid var(--gold-light);padding-bottom:.6rem}
   .poster ul{margin:0;padding-left:1.2rem}
   .poster li{margin-bottom:.5rem}
 
-  /* Menu playbill */
-  .menu{background:var(--black);color:var(--cream)}
+  /* Menu Playbill (Savoy / Cotton Club inspired) */
+  .menu{background:var(--sage-deep);color:var(--cream)}
   .menu h2{color:var(--white);text-align:center}
-  .menu .intro{text-align:center;margin:0 auto 2.5rem}
-  .playbill{max-width:760px;margin:0 auto;background:var(--garnet);color:var(--white);padding:3.2rem 2.6rem}
+  .menu .intro{text-align:center;margin:0 auto 2.5rem;color:var(--sage-soft)}
+  .playbill{max-width:760px;margin:0 auto;background:var(--sage);color:var(--white);padding:3.2rem 2.6rem}
+  .playbill-head{text-align:center;font-family:'Limelight',serif;color:var(--gold-light);letter-spacing:.2em;font-size:.95rem;margin-bottom:1.8rem;border-bottom:1px solid var(--gold-light);padding-bottom:.8rem}
   .playbill ul{list-style:none;margin:0;padding:0}
   .playbill li{margin-bottom:1.6rem}
   .playbill li:last-child{margin-bottom:0}
   .playbill .row{display:flex;align-items:baseline;gap:.6rem}
   .playbill .name{font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.05em;font-size:1.3rem}
-  .playbill .dots{flex:1;border-bottom:3px dotted var(--brass-light);transform:translateY(-4px)}
-  .playbill .price{font-weight:700;font-style:italic;color:var(--brass-light)}
-  .playbill p{margin:.2rem 0 0;font-size:1.05rem}
-  .menu .note{text-align:center;margin:2.5rem auto 0;font-weight:700;font-style:italic;font-size:1.3rem;color:var(--brass-light)}
+  .playbill .dots{flex:1;border-bottom:3px dotted var(--gold-light);transform:translateY(-4px)}
+  .playbill .price{font-weight:700;font-style:italic;color:var(--gold-light)}
+  .playbill p{margin:.2rem 0 0;font-size:1.05rem;color:var(--cream)}
+  .menu .note{text-align:center;margin:2.5rem auto 0;font-weight:700;font-style:italic;font-size:1.3rem;color:var(--gold-light)}
 
-  /* Photo gallery */
-  .gallery{background:var(--cream);text-align:center}
-  .gallery h2{color:var(--garnet)}
+  /* Photo Gallery */
+  .gallery{background:var(--sage-mist);text-align:center}
+  .gallery h2{color:var(--sage-deep)}
   .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:2.5rem}
-  figure{margin:0;background:var(--black);padding:12px;box-shadow:0 0 0 3px var(--brass),8px 8px 0 3px var(--garnet)}
-  .frame-img{position:relative;aspect-ratio:4/5;background:repeating-radial-gradient(circle at 50% 100%,var(--garnet-deep) 0 20px,var(--garnet) 20px 24px);overflow:hidden}
+  figure{margin:0;background:var(--sage-deep);padding:12px;box-shadow:0 0 0 3px var(--gold),8px 8px 0 3px var(--ruby)}
+  .frame-img{position:relative;aspect-ratio:4/5;background:repeating-radial-gradient(circle at 50% 100%,var(--sage-deep) 0 20px,var(--sage) 20px 24px);overflow:hidden}
   .frame-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  figcaption{color:var(--brass-light);font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.08em;padding:.8rem 0 .3rem;font-size:1.1rem}
+  figcaption{color:var(--gold-light);font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.08em;padding:.8rem 0 .3rem;font-size:1.1rem}
 
-  /* Coming soon */
+  /* Coming Soon */
   .soon{text-align:center}
-  .sign{max-width:760px;margin:0 auto;background:var(--black);color:var(--white)}
+  .sign{max-width:760px;margin:0 auto;background:var(--sage-deep);color:var(--white);box-shadow:10px 10px 0 var(--ruby)}
   .sign .inner{padding:3rem 1.5rem}
   .sign h2{color:var(--white)}
   .sign p{margin-left:auto;margin-right:auto;color:var(--cream)}
-  .sign .big{font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.2em;font-size:1.6rem;color:var(--brass-light);margin-bottom:.3rem}
+  .sign .big{font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.2em;font-size:1.6rem;color:var(--gold-light);margin-bottom:.3rem}
 
   /* Signup */
-  .signup{background:var(--garnet);color:var(--white);text-align:center}
+  .signup{background:var(--sage);color:var(--white);text-align:center}
   .signup h2{color:var(--white)}
   .signup .sub{margin:0 auto}
-  form{background:var(--cream);color:var(--black);max-width:560px;margin:2.5rem auto 0;padding:3rem 2.2rem;text-align:left}
-  label{display:block;font-weight:700;margin-bottom:.2rem}
-  input[type=text],input[type=email]{width:100%;font:inherit;padding:.75rem .9rem;border:3px solid var(--black);background:var(--white);margin-bottom:1.2rem;border-radius:0}
+  form{background:var(--cream);color:var(--ink);max-width:560px;margin:2.5rem auto 0;padding:3rem 2.2rem;text-align:left}
+  label{display:block;font-weight:700;margin-bottom:.2rem;color:var(--sage-deep)}
+  input[type=text],input[type=email]{width:100%;font:inherit;padding:.75rem .9rem;border:3px solid var(--sage-deep);background:var(--white);margin-bottom:1.2rem;border-radius:0}
   .check{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:1.4rem}
-  .check input{margin-top:.45rem;accent-color:var(--garnet);width:1.1rem;height:1.1rem}
-  .check label{font-weight:400;font-size:1rem;margin:0}
+  .check input{margin-top:.45rem;accent-color:var(--ruby);width:1.1rem;height:1.1rem}
+  .check label{font-weight:400;font-size:1rem;margin:0;color:var(--ink)}
   .hp{position:absolute;left:-9999px}
-  #msg{margin-top:1rem;font-weight:700;min-height:1.6em}
+  #msg{margin-top:1rem;font-weight:700;min-height:1.6em;color:var(--ruby)}
 
-  footer{background:var(--black);color:var(--cream);text-align:center;padding:3rem 1rem 2rem}
-  footer h2{font-size:1.5rem;color:var(--brass-light)}
-  .handle{font-family:'Limelight',serif;font-size:1.6rem;color:var(--white);margin:0 auto .5rem;letter-spacing:.05em}
-  .social{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 2rem;padding:0;list-style:none}
-  .social a{display:inline-block;border:2px solid var(--brass);padding:.4rem 1.3rem;text-decoration:none;color:var(--white);font-weight:700;letter-spacing:.08em}
-  .social a:hover{background:var(--garnet)}
-  footer small{opacity:.8}
-
-
-  /* No seed oils promise */
-  .pill{display:inline-block;margin:0 auto 1.8rem;padding:.35rem 1.2rem;background:var(--garnet);color:var(--white);border:2px solid var(--brass-light);font-weight:700;letter-spacing:.14em;font-size:1rem}
-  .promise{background:var(--black);color:var(--cream);border-top:4px solid var(--brass);border-bottom:4px solid var(--brass)}
-  .promise .grid{display:flex;gap:3rem;align-items:center;justify-content:center}
-  .seal{flex:none;width:190px;height:190px;border-radius:50%;background:var(--garnet);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Limelight',serif;text-transform:uppercase;line-height:1.05;border:5px double var(--brass-light);box-shadow:0 0 0 6px var(--black),0 0 0 10px var(--brass)}
-  .seal .no{font-size:2.4rem}
-  .seal .what{font-size:1.25rem;letter-spacing:.06em}
-  .seal .ever{font-size:.95rem;letter-spacing:.3em;color:var(--brass-light);margin-top:.3rem}
-  .promise h2{color:var(--white)}
-  .promise p{max-width:56ch}
-  .promise .bold{color:var(--brass-light)}
-
-  /* Find us */
-  .find{background:var(--cream);text-align:center}
-  .find h2{color:var(--garnet)}
-  .find .sub{margin:0 auto}
-  .tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:2.5rem;text-align:left}
-  .ticket{background:var(--black);color:var(--cream);padding:2.4rem 2rem}
-  .ticket h3{color:var(--brass-light);border-bottom:2px solid var(--brass);padding-bottom:.5rem}
-  .ticket .when{font-weight:700;font-style:italic;color:var(--white);margin:0 0 .3rem}
-  .ticket p{margin:0 0 .3rem;font-size:1.05rem}
-  .findnote{margin:2.5rem auto 0;font-weight:700;font-style:italic;font-size:1.3rem;color:var(--garnet)}
-
-  @media (max-width:720px){.promise .grid{flex-direction:column;text-align:center}.promise p{margin-left:auto;margin-right:auto}.about .grid{grid-template-columns:1fr}.hero .panel{padding:3rem 1.5rem}.playbill{padding:2.6rem 1.6rem}.playbill .name{font-size:1.05rem}}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.marquee::after{animation:none}}
-</style>
-</head>
-<body>
-
-<div class="topbar">THE VEGAN BAKERY IS OPENING. THE HEALTHY KITCHEN IS NEXT.</div>
-<div class="marquee" aria-hidden="true"></div>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="panel notch">
-      <p class="tagline">Healthy vegan baking, down-home style.</p>
-      <h1>Annie’s Culture Kitchen</h1>
-      <p class="pill">NO SEED OILS. EVER.</p>
-      <p class="lead">Rooted in family, flavor, and the people who gather around the table. Baked the way Grandma did, just kinder to your body. Come as you are. Leave full.</p>
-      <a class="btn" href="#signup">Be the first to know</a>
-    </div>
-  </div>
-  <div class="skyline" aria-hidden="true"></div>
-</header>
-<div class="marquee" aria-hidden="true"></div>
-
-<section class="promise" id="promise">
-  <div class="wrap grid">
-    <div class="seal" role="img" aria-label="No seed oils, ever">
-      <span class="no">No</span>
-      <span class="what">Seed oils</span>
-      <span class="ever">Ever</span>
-    </div>
-    <div>
-      <h2>No seed oils. Ever.</h2>
-      <p>Nothing we bake is made with canola, soybean, sunflower, safflower, corn, cottonseed, or grapeseed oil. Not in the cookies, not in the biscuits, not anywhere.</p>
-      <p class="bold">Add what you do bake with instead, like your favorite fats and oils.</p>
-    </div>
-  </div>
-</section>
-
-<section class="about gingham" id="story">
-  <div class="wrap grid">
-    <div class="copy">
-      <h2>Our story</h2>
-      <p>Annie’s Culture Kitchen is built on the idea that good food brings people together. Our recipes come from the kitchens that raised us, made with wholesome plant-based ingredients so every bite feeds the body and the spirit.</p>
-      <p class="bold">Add Annie’s real story here.</p>
-    </div>
-    <aside class="poster notch" aria-label="What we stand for">
-      <h3>At our table</h3>
-      <ul>
-        <li>Everyone is welcome.</li>
-        <li>Tradition tastes better when it’s healthy.</li>
-        <li>Our community comes first.</li>
-      </ul>
-      <p class="bold" style="margin:1rem 0 0;color:var(--brass-light)">Swap in your own values.</p>
-    </aside>
-  </div>
-</section>
-<div class="fan" aria-hidden="true"></div>
-
-<section class="menu" id="menu">
-  <div class="wrap">
-    <h2>What’s baking</h2>
-    <p class="intro">Fresh from Annie’s oven and always made without seed oils. Prices are coming soon.</p>
-    <div class="playbill notch">
-      <ul>
-        <li><div class="row"><span class="name">Puffed Crispee Bars</span><span class="dots"></span><span class="price">Soon</span></div><p>Crispy, chewy, and plant-based. A childhood favorite, all grown up.</p></li>
-        <li><div class="row"><span class="name">Chocolate Chip Cookies</span><span class="dots"></span><span class="price">Soon</span></div><p>The classic, made the healthy vegan way.</p></li>
-        <li><div class="row"><span class="name">Banana Chocolate Chip Muffins</span><span class="dots"></span><span class="price">Soon</span></div><p>Ripe bananas and melty chocolate in every bite.</p></li>
-        <li><div class="row"><span class="name">Herby Biscuits</span><span class="dots"></span><span class="price">Soon</span></div><p>Soft, flaky, and full of fresh herbs.</p></li>
-        <li><div class="row"><span class="name">Apple Turnover</span><span class="dots"></span><span class="price">Soon</span></div><p>Warm spiced apples in a golden, flaky pastry.</p></li>
-      </ul>
-    </div>
-    <p class="note">Plus homemade cakes and more. The full menu is on the way.</p>
-  </div>
-</section>
-<div class="zig" aria-hidden="true"></div>
-
-<section class="gallery" id="gallery">
-  <div class="wrap">
-    <h2>From the oven</h2>
-    <!-- PHOTOS: save your pictures in an "images" folder next to this file using these names (or edit the src paths). -->
-    <div class="shots">
-      <figure><div class="frame-img"><img src="images/cakes.jpg" alt="Homemade vegan cakes from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Cakes</figcaption></figure>
-      <figure><div class="frame-img"><img src="images/cookies.jpg" alt="Homemade vegan cookies from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Cookies</figcaption></figure>
-      <figure><div class="frame-img"><img src="images/pastries.jpg" alt="Homemade vegan pastries from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Pastries</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="find" id="find-us">
-  <div class="wrap">
-    <h2>Find us</h2>
-    <p class="sub">Come say hi and grab something warm. Here’s where to find Annie’s Culture Kitchen.</p>
-    <!-- EDIT: replace each placeholder with a real market or pop-up. Copy a ticket block to add more. -->
-    <div class="tickets">
-      <article class="ticket notch">
-        <h3>Farmers Market Name</h3>
-        <p class="when">Day of the week &middot; Start–end time</p>
-        <p>Street address<br>City, State</p>
-      </article>
-      <article class="ticket notch">
-        <h3>Farmers Market Name</h3>
-        <p class="when">Day of the week &middot; Start–end time</p>
-        <p>Street address<br>City, State</p>
-      </article>
-      <article class="ticket notch">
-        <h3>Pop-ups &amp; Orders</h3>
-        <p class="when">Follow @ACKitchen</p>
-        <p>We post new pop-ups and special events on social media first.</p>
-      </article>
-    </div>
-    <p class="findnote">Schedule changing? We’ll always post updates at @ACKitchen.</p>
-  </div>
-</section>
-
-<section class="soon gingham" id="kitchen">
-  <div class="wrap">
-    <div class="sign">
-      <div class="marquee" aria-hidden="true"></div>
-      <div class="inner">
-        <p class="big">Coming soon</p>
-        <h2>The healthy kitchen</h2>
-        <p>The bakery is just the first course. Next comes a full-menu healthy kitchen with hearty plates, sides, and real home cooking for the whole community.</p>
-      </div>
-      <div class="marquee" aria-hidden="true"></div>
-    </div>
-  </div>
-</section>
-<div class="fan on-garnet" aria-hidden="true"></div>
-
-<section class="signup" id="signup">
-  <div class="wrap">
-    <h2>Be the first to know</h2>
-    <p class="sub">Leave your email for opening day news, first tastes, and updates on the healthy kitchen.</p>
-
-    <!-- SETUP: replace YOUR_FORM_ID with your free Formspree form ID (formspree.io). Emails will arrive in your inbox. -->
-    <form class="notch light" id="signup-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="name" autocomplete="given-name" required>
-
-      <label for="email">Your email</label>
-      <input type="email" id="email" name="email" autocomplete="email" required>
-
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-      <div class="check">
-        <input type="checkbox" id="ok" name="consent" value="yes" required>
-        <label for="ok">Yes, email me updates from Annie’s Culture Kitchen. I can unsubscribe anytime.</label>
-      </div>
-      <button class="btn on-light" type="submit">Save my spot</button>
-      <div id="msg" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-</section>
-
-<footer>
-  <h2>Follow along</h2>
-  <p class="handle">@ACKitchen</p>
-  <!-- Confirm which platforms @ACKitchen is on and fix these links. -->
-  <ul class="social">
-    <li><a href="https://www.instagram.com/ACKitchen" aria-label="Annie's Culture Kitchen on Instagram">Instagram</a></li>
-    <li><a href="https://www.facebook.com/ACKitchen" aria-label="Annie's Culture Kitchen on Facebook">Facebook</a></li>
-    <li><a href="https://www.tiktok.com/@ACKitchen" aria-label="Annie's Culture Kitchen on TikTok">TikTok</a></li>
-  </ul>
-  <small>&copy; <span id="yr">2026</span> Annie’s Culture Kitchen LLC. All rights reserved.</small>
-</footer>
-
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  const form = document.getElementById('signup-form');
-  const msg = document.getElementById('msg');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    msg.textContent = 'Sending…';
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        form.reset();
-        msg.textContent = 'You’re on the list! We’ll be in touch.';
-      } else {
-        msg.textContent = 'Something went wrong. Please try again.';
-      }
-    } catch (err) {
-      msg.textContent = 'Could not send. Check your connection and try again.';
-    }
-  });
-</script>
-</body>
-</html>
+  footer{background:var(--sage-deep);color:var(--cream);text-align:center;padding:3rem 1rem 2rem;border-top:4px solid var(--gold)}
+  footer h2{font-size:1.5rem;color:var(--gold-light)}
