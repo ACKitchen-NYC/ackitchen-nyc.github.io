@@ -17,7 +17,7 @@
     --white:#FFFFFF;
     --cream:#FFF8F0;
     --black:#1F2A1C;
-    --gingham:rgba(95,117,82,.20);
+    --gingham:rgba(18,133,63,.20);
     --sage:#9CAF88;
     --sage-light:#E6EDDC;
     --sage-deep:#5F7552;
@@ -109,6 +109,22 @@
   figure{margin:0;background:var(--forest);padding:12px;box-shadow:0 0 0 3px var(--brass),8px 8px 0 3px var(--garnet)}
   .frame-img{position:relative;aspect-ratio:4/5;background:repeating-radial-gradient(circle at 50% 100%,var(--sage-deep) 0 20px,var(--sage) 20px 24px);overflow:hidden}
   .frame-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .frame-img svg{position:absolute;inset:0;width:100%;height:100%}
+  .bob{animation:bob 3.2s ease-in-out infinite}
+  .sway{transform-box:fill-box;transform-origin:50% 50%;animation:sway 3.6s ease-in-out infinite}
+  .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+  .drip{transform-box:fill-box;transform-origin:50% 0;animation:drip 3s ease-in-out infinite}
+  .drip.d2{animation-delay:.9s}.drip.d3{animation-delay:1.8s}
+  .steam{fill:none;stroke:#B8893B;stroke-width:3;stroke-linecap:round;animation:steam 2.6s ease-in infinite;opacity:0}
+  .steam.s2{animation-delay:.9s}.steam.s3{animation-delay:1.8s}
+  .twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:twink 2.2s ease-in-out infinite}
+  .twinkle.t2{animation-delay:.7s}.twinkle.t3{animation-delay:1.4s}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  @keyframes flick{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.85,1.15) rotate(4deg)}}
+  @keyframes drip{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.22)}}
+  @keyframes steam{0%{transform:translateY(8px);opacity:0}40%{opacity:.85}100%{transform:translateY(-16px);opacity:0}}
+  @keyframes twink{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}
   figcaption{color:var(--brass-light);font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.08em;padding:.8rem 0 .3rem;font-size:1.1rem}
 
   /* Coming soon */
@@ -165,7 +181,7 @@
   .findnote{margin:2.5rem auto 0;font-weight:700;font-style:italic;font-size:1.3rem;color:var(--garnet)}
 
   @media (max-width:720px){.promise .grid{flex-direction:column;text-align:center}.promise p{margin-left:auto;margin-right:auto}.about .grid{grid-template-columns:1fr}.hero .panel{padding:3rem 1.5rem}.playbill{padding:2.6rem 1.6rem}.playbill .name{font-size:1.05rem}}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.marquee::after{animation:none}}
+  @media (prefers-reduced-motion:reduce){.frame-img svg *{animation:none!important;opacity:1}.steam{opacity:.6!important}html{scroll-behavior:auto}.btn{transition:none}.marquee::after{animation:none}}
 </style>
 </head>
 <body>
@@ -245,11 +261,83 @@
 <section class="gallery" id="gallery">
   <div class="wrap">
     <h2>From the oven</h2>
-    <!-- PHOTOS: save your pictures in an "images" folder next to this file using these names (or edit the src paths). -->
+    <!-- PHOTOS: the animated drawings show until you add real photos. Save your pictures in an "images" folder next to this file using these names (or edit the src paths). -->
     <div class="shots">
-      <figure><div class="frame-img"><img src="images/cakes.jpg" alt="Homemade vegan cakes from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Cakes</figcaption></figure>
-      <figure><div class="frame-img"><img src="images/cookies.jpg" alt="Homemade vegan cookies from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Cookies</figcaption></figure>
-      <figure><div class="frame-img"><img src="images/pastries.jpg" alt="Homemade vegan pastries from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Pastries</figcaption></figure>
+      <figure><div class="frame-img"><svg viewBox="0 0 200 250" role="img" aria-label="Animated illustration of a slice of chocolate layer cake with chocolate icing">
+<defs><linearGradient id="gSp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B4A2D"/><stop offset="1" stop-color="#4E2B18"/></linearGradient>
+<linearGradient id="gIc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5535"/><stop offset="1" stop-color="#5A3420"/></linearGradient></defs>
+<circle cx="100" cy="125" r="84" fill="#FFF8F0" stroke="#B8893B" stroke-width="3"/>
+<ellipse cx="100" cy="176" rx="84" ry="24" fill="#FFFFFF" stroke="#3A2013" stroke-width="3"/>
+<ellipse cx="100" cy="176" rx="64" ry="16" fill="#E6EDDC"/>
+<g class="bob" stroke-linejoin="round">
+<polygon points="44,120.6 120,136.6 120,148.5 44,132.5" fill="url(#gSp)"/>
+<polygon points="44,132.5 120,148.5 120,155 44,139" fill="#FFE9C9"/>
+<polygon points="44,139 120,155 120,166.9 44,150.9" fill="url(#gSp)"/>
+<polygon points="44,150.9 120,166.9 120,173.4 44,157.4" fill="#FFE9C9"/>
+<polygon points="44,157.4 120,173.4 120,182 44,166" fill="url(#gSp)"/>
+<rect class="drip" x="54" y="116" width="10" height="30" rx="5" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/>
+<rect class="drip d2" x="80" y="121" width="10" height="22" rx="5" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/>
+<rect class="drip d3" x="104" y="126" width="10" height="34" rx="5" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/>
+<polygon points="44,112 120,128 120,136.6 44,120.6" fill="#6B3F27"/>
+<polygon points="44,112 120,128 120,182 44,166" fill="none" stroke="#3A2013" stroke-width="3"/>
+<polygon points="120,128 160,108 160,164 120,182" fill="#4E2B18"/>
+<path d="M120 152L160 132.600M120 170L160 151.700" stroke="#FFE9C9" stroke-width="6.500"/>
+<polygon points="120,128 160,108 160,115 120,136.6" fill="#6B3F27"/>
+<polygon points="120,128 160,108 160,164 120,182" fill="none" stroke="#3A2013" stroke-width="3"/>
+<polygon points="44,112 120,128 160,108 84,92" fill="url(#gIc)" stroke="#3A2013" stroke-width="3"/>
+<g stroke="#3A2013" stroke-width="2" fill="#6B3F27">
+<g><ellipse cx="80" cy="112" rx="14" ry="7"/><ellipse cx="80" cy="107" rx="10" ry="5.500"/><ellipse cx="80" cy="102" rx="6" ry="4"/></g>
+<g><ellipse cx="104" cy="110" rx="14" ry="7"/><ellipse cx="104" cy="105" rx="10" ry="5.500"/><ellipse cx="104" cy="100" rx="6" ry="4"/></g>
+<g><ellipse cx="130" cy="116" rx="14" ry="7"/><ellipse cx="130" cy="111" rx="10" ry="5.500"/><ellipse cx="130" cy="106" rx="6" ry="4"/></g>
+</g>
+<path d="M60 110l10 2M96 103q4-3 8-2M123 109q4-3 8-2M52 128l8 2" stroke="#FFFFFF" stroke-width="2.500" stroke-linecap="round" opacity=".55" fill="none"/>
+</g>
+<path class="twinkle " d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(44 76)" fill="#E0BC6A"/><path class="twinkle t2" d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(160 84)" fill="#E0BC6A"/><path class="twinkle t3" d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(150 58)" fill="#E0BC6A"/>
+</svg><img src="images/cakes.jpg" alt="Homemade vegan cakes from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Cakes</figcaption></figure>
+      <figure><div class="frame-img"><svg viewBox="0 0 200 250" role="img" aria-label="Animated illustration of a large chocolate chip cookie">
+<defs><radialGradient id="gCk" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#F3C985"/><stop offset=".6" stop-color="#DDA55B"/><stop offset="1" stop-color="#C48A41"/></radialGradient></defs>
+<circle cx="100" cy="125" r="84" fill="#FFF8F0" stroke="#B8893B" stroke-width="3"/>
+<path class="steam" d="M84 72q-7-8 0-16t0-16"/><path class="steam s2" d="M102 68q-7-8 0-16t0-16"/><path class="steam s3" d="M120 72q-7-8 0-16t0-16"/>
+<g class="sway">
+<g fill="#3A2013" stroke="#3A2013" stroke-width="7" stroke-linejoin="round"><circle cx="100" cy="128" r="54"/><circle cx="154" cy="128" r="8"/><circle cx="144" cy="160" r="8"/><circle cx="117" cy="179" r="8"/><circle cx="83" cy="179" r="8"/><circle cx="56" cy="160" r="8"/><circle cx="46" cy="128" r="8"/><circle cx="56" cy="96" r="8"/><circle cx="83" cy="77" r="8"/><circle cx="117" cy="77" r="8"/><circle cx="144" cy="96" r="8"/></g>
+<g fill="url(#gCk)"><circle cx="100" cy="128" r="54"/><circle cx="154" cy="128" r="8"/><circle cx="144" cy="160" r="8"/><circle cx="117" cy="179" r="8"/><circle cx="83" cy="179" r="8"/><circle cx="56" cy="160" r="8"/><circle cx="46" cy="128" r="8"/><circle cx="56" cy="96" r="8"/><circle cx="83" cy="77" r="8"/><circle cx="117" cy="77" r="8"/><circle cx="144" cy="96" r="8"/></g>
+<circle cx="100" cy="128" r="54" fill="url(#gCk)"/>
+<path d="M62 98Q72 80 94 76" stroke="#FFF1CC" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+<g transform="rotate(20 84 111)"><rect x="78" y="106" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="80" y="108" width="5" height="3" rx="1.500" fill="#A06A44"/></g><g transform="rotate(-25 124 105)"><rect x="118" y="100" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="120" y="102" width="5" height="3" rx="1.500" fill="#A06A44"/></g><g transform="rotate(35 104 135)"><rect x="98" y="130" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="100" y="132" width="5" height="3" rx="1.500" fill="#A06A44"/></g><g transform="rotate(-15 74 143)"><rect x="68" y="138" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="70" y="140" width="5" height="3" rx="1.500" fill="#A06A44"/></g><g transform="rotate(15 134 141)"><rect x="128" y="136" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="130" y="138" width="5" height="3" rx="1.500" fill="#A06A44"/></g><g transform="rotate(-30 94 163)"><rect x="88" y="158" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="90" y="160" width="5" height="3" rx="1.500" fill="#A06A44"/></g><g transform="rotate(25 124 165)"><rect x="118" y="160" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="120" y="162" width="5" height="3" rx="1.500" fill="#A06A44"/></g><g transform="rotate(40 142 117)"><rect x="136" y="112" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="138" y="114" width="5" height="3" rx="1.500" fill="#A06A44"/></g><g transform="rotate(10 106 103)"><rect x="100" y="98" width="13" height="11" rx="4" fill="#6B3F27" stroke="#3A2013" stroke-width="2"/><rect x="102" y="100" width="5" height="3" rx="1.500" fill="#A06A44"/></g>
+<g fill="#C48A41"><circle cx="72" cy="120" r="1.800"/><circle cx="110" cy="116" r="1.800"/><circle cx="84" cy="144" r="1.800"/><circle cx="140" cy="130" r="1.800"/><circle cx="106" cy="148" r="1.800"/><circle cx="128" cy="150" r="1.800"/></g>
+</g>
+<circle cx="48" cy="198" r="3" fill="#B9803A"/><circle cx="58" cy="205" r="2" fill="#B9803A"/><circle cx="152" cy="200" r="3" fill="#B9803A"/>
+<path class="twinkle " d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(40 84)" fill="#E0BC6A"/><path class="twinkle t2" d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(162 78)" fill="#E0BC6A"/><path class="twinkle t3" d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(158 176)" fill="#E0BC6A"/>
+</svg><img src="images/cookies.jpg" alt="Homemade vegan cookies from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Cookies</figcaption></figure>
+      <figure><div class="frame-img"><svg viewBox="0 0 200 250" role="img" aria-label="Animated illustration of a steaming apple turnover next to a red apple">
+<defs><linearGradient id="gPs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C46B"/><stop offset="1" stop-color="#D9953A"/></linearGradient>
+<linearGradient id="gAp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9323F"/><stop offset="1" stop-color="#8B1E2D"/></linearGradient></defs>
+<circle cx="100" cy="125" r="84" fill="#FFF8F0" stroke="#B8893B" stroke-width="3"/>
+<path class="steam" d="M82 84q-7-8 0-16t0-16"/><path class="steam s2" d="M100 78q-7-8 0-16t0-16"/><path class="steam s3" d="M118 84q-7-8 0-16t0-16"/>
+<ellipse cx="100" cy="182" rx="74" ry="11" fill="#FFFFFF" stroke="#3A2013" stroke-width="3"/>
+<g class="bob" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-6 100 140)">
+<path d="M38 168C38 98 162 98 162 168Q100 184 38 168Z" fill="url(#gPs)" stroke="#7A4A1C" stroke-width="4"/>
+<path d="M50 162C52 114 148 114 150 162" stroke="#9A6422" stroke-width="5" fill="none" stroke-dasharray="1 7"/>
+<path d="M50 168Q100 180 150 168" stroke="#9A6422" stroke-width="5" fill="none" stroke-dasharray="1 7"/>
+<path d="M58 132Q66 112 94 106" stroke="#FFF1C8" stroke-width="5" fill="none" opacity=".8"/>
+<g fill="#F7E3A8" stroke="#7A4A1C" stroke-width="2.500">
+<rect x="70" y="120" width="9" height="26" rx="4.500" transform="rotate(-22 74 133)"/>
+<rect x="96" y="114" width="9" height="28" rx="4.500"/>
+<rect x="122" y="120" width="9" height="26" rx="4.500" transform="rotate(22 126 133)"/>
+</g>
+<g fill="#D9772F"><circle cx="72" cy="132" r="2.200"/><circle cx="100" cy="124" r="2.200"/><circle cx="100" cy="136" r="2.200"/><circle cx="125" cy="132" r="2.200"/></g>
+<path d="M62 152q9-6 18 0t18 0 18 0 18 0" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".95"/>
+</g>
+</g>
+<g>
+<path d="M150 176C138 168 128 180 134 192C138 202 146 200 150 198C154 200 162 202 166 192C172 180 162 168 150 176Z" fill="url(#gAp)" stroke="#5E101B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M141 180q-4 6-2 12" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>
+<path d="M150 176q1-8 5-11" stroke="#5A3420" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M153 170q8-6 14-1q-6 7-14 1Z" fill="#9CAF88" stroke="#33452E" stroke-width="2"/>
+</g>
+<path class="twinkle " d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(42 92)" fill="#E0BC6A"/><path class="twinkle t2" d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(162 100)" fill="#E0BC6A"/><path class="twinkle t3" d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="translate(44 150)" fill="#E0BC6A"/>
+</svg><img src="images/pastries.jpg" alt="Homemade vegan pastries from Annie's Culture Kitchen" onerror="this.remove()"></div><figcaption>Pastries</figcaption></figure>
     </div>
   </div>
 </section>
@@ -260,11 +348,6 @@
     <p class="sub">Come say hi and grab something warm. Here’s where to find Annie’s Culture Kitchen.</p>
     <!-- EDIT: replace each placeholder with a real market or pop-up. Copy a ticket block to add more. -->
     <div class="tickets">
-      <article class="ticket notch">
-        <h3>Farmers Market Name</h3>
-        <p class="when">Day of the week &middot; Start–end time</p>
-        <p>Street address<br>City, State</p>
-      </article>
       <article class="ticket notch">
         <h3>Farmers Market Name</h3>
         <p class="when">Day of the week &middot; Start–end time</p>
