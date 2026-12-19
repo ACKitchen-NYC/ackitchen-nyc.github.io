@@ -96,9 +96,9 @@
   .playbill li{margin-bottom:1.6rem}
   .playbill li:last-child{margin-bottom:0}
   .playbill .row{display:flex;align-items:baseline;gap:.6rem}
-  .playbill .name{color:var(--garnet);font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.05em;font-size:1.3rem}
-  .playbill .dots{flex:1;border-bottom:3px dotted var(--brass);transform:translateY(-4px)}
-  .playbill .price{font-weight:700;font-style:italic;color:var(--brass-dark)}
+  .playbill .name{color:var(--garnet);font-family:'Limelight',serif;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(1rem,2.4vw,1.2rem);flex:0 1 auto}
+  .playbill .dots{flex:1 0 36px;min-width:36px;border-bottom:3px dotted var(--brass);transform:translateY(-4px)}
+  .playbill .price{flex:none;font-weight:700;font-style:italic;color:var(--brass-dark)}
   .playbill p{margin:.2rem 0 0;font-size:1.05rem}
   .menu .note{text-align:center;margin:2.5rem auto 0;font-weight:700;font-style:italic;font-size:1.3rem;color:var(--brass-light)}
 
@@ -350,16 +350,15 @@
     <div class="tickets">
       <article class="ticket notch">
         <h3>Farmers Market Name</h3>
-        <p class="when">Day of the week &middot; Start–end time</p>
-        <p>Street address<br>City, State</p>
+        <p class="when">Day of the week &middot; Coming Soon!</p>
       </article>
       <article class="ticket notch">
         <h3>Pop-ups &amp; Orders</h3>
         <p class="when">Follow @ackitchen.nyc</p>
-        <p>We post new pop-ups and special events on social media first.</p>
+        <p>Pop-ups and special events will be posted on social media first.</p>
       </article>
     </div>
-    <p class="findnote">Schedule changing? We’ll always post updates at @ackitchen.nyc </p>
+    <p class="findnote">Schedule questions? We’ll always post updates at @ackitchen.nyc </p>
   </div>
 </section>
 
